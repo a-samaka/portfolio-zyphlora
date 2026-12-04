@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AHMED SAMAKA | Zyphlora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-fx="spotlight">
+  <div id="progress"></div>
+
+  <!-- 3D mesh background (drawn by script.js, only visible when the "mesh" effect is chosen) -->
+  <canvas id="mesh" aria-hidden="true"></canvas>
+
+  <!-- Menu button (top-left) -->
+  <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
+
+  <!-- Classic brass light switch (top-right) = dark/light toggle -->
+  <button id="theme-btn" class="switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode">
+    <span class="plate">
+      <i class="screw"></i>
+      <span class="slot"><span class="lever"></span></span>
+      <i class="screw"></i>
+    </span>
+  </button>
+
+  <!-- Menu panel: pages + settings -->
+  <aside id="menu" hidden>
+    <button type="button" data-open="about-dialog">About me</button>
+    <a href="#projects" data-close-menu>Projects</a>
+    <button type="button" data-open="contact-dialog">Contact</button>
+    <hr>
+    <label>Background effect
+      <select id="fx-select">
+        <option value="spotlight">Mouse spotlight</option>
+        <option value="mesh">3D mesh</option>
+      </select>
+    </label>
+    <label>Accent color <input id="accent-input" type="color" value="#2b4eff"></label>
+  </aside>
+
+  <!-- About and Contact live in pop-ups, opened from the menu -->
+  <dialog id="about-dialog">
+    <h2>About me</h2>
+    <p> I'm AHMED ELSAYED SAYED SAMAKA,From: SAMANOUD CITY - ELGHARBIA - EGYPT , I study at delta university for science and technology,my major is AI,Im in level 2.</p>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+  <dialog id="contact-dialog">
+    <h2>Contact</h2>
+    <p>
+      <a href="ahmed.samaka277@gmail.com">Email</a> · 
+      <a href="https://github.com/a-samaka" target="_blank">GitHub</a> .
+      <a href="https ://www.instagram.com/a.samakaa" target="_blank">Instagram</a> ·
+       <a href="https://www.tiktok.com/@a_smka" target="_blank">TikTok</a> .
+      <a href="https ://wa.me/201006674533" target="_blank">WhatsApp</a> ·
+       <a href="https://www.snapchat.com/add/a_smka1" target="_blank">Snapchat</a> .
+       </p>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+
+  <header class="hero" id="hero">
+    <p class="project">Veltrix-19</p>
+    <h1>Hi, I'm AHMED SAMAKA .<br>I'm learning to build for the web.</h1>
+    <p class="lead">pro in AI agent.</p>
+    <a class="btn" href="#projects">See my work</a>
+  </header>
+
+  <main>
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article>
+          <h3>This website</h3>
+          <p>My first project. HTML, CSS and JavaScript, published on GitHub Pages.</p>
+        </article>
+        <article>
+          <h3>Project two</h3>
+          <p>Building an AI agent soon.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="learnt" class="reveal">
+      <h2>What I learnt</h2>
+      <ul class="chips">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>AI basics</li><li>python</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><p>Veltrix-19 · Zyphlora</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

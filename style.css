@@ -1,0 +1,100 @@
+/* ===== 1. Design tokens ===== */
+:root {
+  --bg: #eef1f6; --ink: #14213d; --card: #ffffff;
+  --accent: #2b4eff;
+  --x: 50%; --y: 30%;               /* mouse position for the spotlight */
+}
+body.dark { --bg: #0f1424; --ink: #e8ecf8; --card: #1a2140; }
+
+/* ===== 2. Base ===== */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.6;
+  transition: background .4s, color .4s;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--accent); z-index: 30; }
+
+/* ===== 3. Mesh canvas: sits behind everything ===== */
+#mesh { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: none; }
+body[data-fx="mesh"] #mesh { display: block; }
+
+/* ===== 4. Menu ===== */
+#menu-btn {
+  position: fixed; top: 14px; left: 14px; z-index: 30;
+  font: inherit; cursor: pointer; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--accent); background: var(--card); color: var(--ink);
+}
+#menu {
+  position: fixed; top: 60px; left: 14px; z-index: 30;
+  display: flex; flex-direction: column; gap: 10px; min-width: 220px;
+  background: var(--card); padding: 16px; border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+#menu[hidden] { display: none; }
+#menu button, #menu a {
+  font: inherit; text-align: left; cursor: pointer; text-decoration: none;
+  background: none; border: 0; color: var(--ink); padding: 6px 0;
+}
+#menu button:hover, #menu a:hover { color: var(--accent); }
+#menu label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; }
+#menu select { font: inherit; padding: 4px; }
+
+/* ===== 5. Brass light switch ===== */
+.switch { position: fixed; top: 10px; right: 14px; z-index: 30; background: none; border: 0; cursor: pointer; padding: 0; }
+.plate {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: 58px; height: 92px; padding: 8px 0; border-radius: 8px;
+  background: linear-gradient(145deg, #e3c27a, #8a6320 55%, #cfa352);
+  border: 3px ridge #6b4a14;
+  box-shadow: 0 4px 10px rgba(0,0,0,.4), inset 0 0 0 4px rgba(255,235,170,.25);
+}
+.screw { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #f1d99b, #5c3f0f); position: relative; }
+.screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 3px; height: 1.5px; background: #3b2706; transform: rotate(35deg); }
+.slot { position: relative; width: 20px; height: 40px; border-radius: 3px; background: #2a1c06; box-shadow: inset 0 2px 4px #000; }
+.lever {
+  position: absolute; left: 2px; right: 2px; top: 2px; height: 19px; border-radius: 3px;
+  background: linear-gradient(90deg, #111, #555 50%, #111);
+  box-shadow: 0 2px 3px rgba(0,0,0,.6);
+  transition: top .12s ease-out;            /* quick "snap" like a real switch */
+}
+.switch[aria-checked="true"] .lever { top: 19px; }   /* down = dark mode */
+
+/* ===== 6. Hero ===== */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 90px 8vw 40px;
+}
+body[data-fx="spotlight"] .hero {
+  background: radial-gradient(500px circle at var(--x) var(--y),
+              color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
+}
+.project { font-weight: 600; letter-spacing: .08em; color: var(--accent); margin-bottom: 12px; }
+h1 { font-size: clamp(2rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.1; max-width: 18ch; }
+.lead { max-width: 52ch; margin: 20px 0 28px; }
+.btn { background: var(--accent); color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; border: 0; font: inherit; cursor: pointer; display: inline-block; }
+
+/* ===== 7. Sections ===== */
+section { padding: 70px 8vw; max-width: 1000px; position: relative; }
+h2 { font-size: 2rem; margin-bottom: 18px; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+article { background: var(--card); padding: 22px; border-radius: 12px; border-left: 5px solid var(--accent); }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { border: 2px solid var(--accent); padding: 4px 14px; border-radius: 999px; background: var(--bg); }
+footer { padding: 30px 8vw; opacity: .7; }
+
+/* Dialogs (About / Contact) */
+dialog { border: 0; border-radius: 14px; padding: 26px; max-width: 420px; background: var(--card); color: var(--ink); }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+dialog p { margin-bottom: 18px; }
+
+/* ===== 8. Scroll reveal ===== */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; } .lever { transition: none; }
+}
